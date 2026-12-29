@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Iron &amp; Oak. Барбершоп в Минске, Уручье</title>
-  <meta name="description" content="Мужские стрижки, моделирование бороды и королевское бритьё в двух филиалах Iron &amp; Oak в Уручье. Онлайн-запись в один клик." />
-  <meta name="theme-color" content="#120F0D" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23120F0D'/%3E%3Cpath d='M9 6h14v20H9z' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Cpath d='M9 12h14M9 20h14' stroke='%239E2A2B' stroke-width='2'/%3E%3C/svg%3E" />
-
-  <!-- Google Fonts: Oswald (заголовки), Manrope (основной текст), JetBrains Mono (подписи) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black Barrel. Барбершоп в Минске, Уручье</title>
+  <meta name="description" content="Мужские стрижки, моделирование бороды и королевское бритьё в двух филиалах Black Barrel в Уручье. Онлайн-запись в один клик.">
+  <meta name="theme-color" content="#120F0D">
+  <!-- DEPLOY STEP: Replace placeholders with live absolute URLs before zipping -->
+  <meta property="og:title" content="Black Barrel. Барбершоп в Минске, Уручье">
+  <meta property="og:description" content="Мужские стрижки и оформление бороды без спешки. Два филиала у метро Уручье.">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/assets/hero-poster.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23120F0D'/%3E%3Cpath d='M9 6h14v20H9z' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Cpath d='M9 12h14M9 20h14' stroke='%239E2A2B' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --canvas: #120F0D;
@@ -21,11 +23,11 @@
       --accent: #9E2A2B;
       --accent-hover: #B83435;
       --accent-muted: #C5A059;
-      --brass-soft: rgba(197, 160, 89, 0.26);
-      --brass-border: rgba(197, 160, 89, 0.44);
-      --text-primary: #F3ECE4;
+      --brass-soft: rgba(197, 160, 89, 0.28);
+      --brass-border: rgba(197, 160, 89, 0.42);
       --text-secondary: #B5A99A;
-      --tshadow: 0 1px 2px rgba(5, 5, 10, 0.95), 0 3px 12px rgba(5, 5, 10, 0.8), 0 10px 44px rgba(5, 5, 10, 0.85);
+      --text-primary: #F3ECE4;
+      --tshadow: 0 1px 2px rgba(5, 5, 10, .95), 0 3px 12px rgba(5, 5, 10, .78), 0 10px 44px rgba(5, 5, 10, .8);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --font-display: 'Oswald', system-ui, sans-serif;
@@ -48,7 +50,6 @@
       overflow-x: hidden;
       overflow-x: clip;
       scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
     }
 
     body.paused *,
@@ -57,21 +58,15 @@
       animation-play-state: paused !important;
     }
 
-    /* Тонкий скроллбар */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--canvas); }
-    ::-webkit-scrollbar-thumb { background: #3A3029; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--accent-muted); }
-
-    /* Фиксированный атмосферный фон */
+    /* Fixed subtle environment layer */
     .env-bg {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle at 16% 18%, rgba(197, 160, 89, 0.06), transparent 44%),
-        radial-gradient(circle at 84% 78%, rgba(158, 42, 43, 0.055), transparent 46%),
+        radial-gradient(circle at 18% 20%, rgba(197, 160, 89, 0.055), transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(158, 42, 43, 0.05), transparent 48%),
         linear-gradient(180deg, rgba(18, 15, 13, 0.96) 0%, rgba(18, 15, 13, 1) 100%);
     }
 
@@ -88,34 +83,35 @@
       font-weight: 600;
       transition: top 0.2s var(--ease-out);
     }
-    .skip-link:focus { top: 16px; }
+    .skip-link:focus {
+      top: 16px;
+    }
 
     :focus-visible {
       outline: 2px solid var(--accent-muted);
       outline-offset: 3px;
     }
 
-    /* ==================== НАВИГАЦИЯ ==================== */
+    /* Navigation */
     .site-nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 120;
+      z-index: 100;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 16px clamp(16px, 4vw, 48px);
       background: linear-gradient(180deg, rgba(18, 15, 13, 0.88) 0%, rgba(18, 15, 13, 0) 100%);
-      border-bottom: 1px solid transparent;
       transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+      border-bottom: 1px solid transparent;
     }
     .site-nav.scrolled {
       background: rgba(18, 15, 13, 0.94);
       border-bottom-color: var(--brass-soft);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
     }
-
     .brand {
       display: inline-flex;
       align-items: center;
@@ -123,30 +119,30 @@
       text-decoration: none;
       color: var(--text-primary);
       font-family: var(--font-display);
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-
     .nav-links {
       display: none;
-      align-items: center;
       gap: 28px;
+      align-items: center;
     }
     .nav-links a {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      letter-spacing: 0.03em;
       transition: color 0.25s var(--ease-out);
     }
-    .nav-links a:hover { color: var(--text-primary); }
-    @media (min-width: 880px) {
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+    @media (min-width: 860px) {
       .nav-links { display: flex; }
     }
 
-    /* ==================== КНОПКИ ==================== */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -155,7 +151,7 @@
       padding: 13px 26px;
       border-radius: 3px;
       font-family: var(--font-body);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -188,28 +184,33 @@
     }
 
     @media (pointer: coarse) {
-      .btn { min-height: 44px; }
+      .btn {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
     }
 
-    /* Слой 4 системы читаемости: плашка .chip */
+    /* Chips */
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 13px;
+      padding: 6px 12px;
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent-muted);
-      background: rgba(18, 15, 13, 0.68);
-      border: 1px solid rgba(197, 160, 89, 0.36);
+      background: rgba(18, 15, 13, 0.62);
+      border: 1px solid rgba(197, 160, 89, 0.34);
       border-radius: 6px;
       backdrop-filter: blur(10px);
-      text-shadow: 0 1px 3px rgba(5, 5, 10, 0.88);
+      text-shadow: 0 1px 3px rgba(5, 5, 10, 0.85);
     }
 
-    /* ==================== ПЕРВЫЙ ЭКРАН (SCRUB HERO 400VH) ==================== */
+    /* Hero Scrub Stage */
     .hero-scrub {
       position: relative;
       height: 400vh;
@@ -223,50 +224,66 @@
       overflow: hidden;
       background-color: #0e0b09;
     }
-    .hero-canvas {
+    .hero-poster {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+      transition: opacity 0.6s var(--ease-out);
+    }
+    .hero-video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
-      z-index: 1;
+      object-fit: cover;
+      z-index: 2;
+      opacity: 0;
       will-change: transform;
       transform: translateZ(0);
+      transition: opacity 0.7s var(--ease-out);
     }
-
-    /* Слой 1: глобальный радиальный скрим */
-    .global-scrim {
+    .hero-sticky.video-ready .hero-video {
+      opacity: 1;
+    }
+    .hero-fallback-canvas {
       position: absolute;
       inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 118% 92% at 50% 46%, rgba(10, 10, 14, 0.08) 30%, rgba(10, 10, 14, 0.72) 100%),
-        linear-gradient(180deg, rgba(18, 15, 13, 0.68) 0%, rgba(18, 15, 13, 0.12) 38%, rgba(18, 15, 13, 0.78) 100%);
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
+    .hero-sticky.video-ready .hero-fallback-canvas {
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-out);
     }
 
-    /* Кольцо прогресса скраббинга */
-    .hud-ring-wrap {
+    /* Global base scrim (Layer 1) */
+    .scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: radial-gradient(ellipse 120% 90% at 50% 45%, rgba(10, 10, 18, 0) 35%, rgba(10, 10, 18, 0.66) 100%);
+    }
+
+    /* Progress ring */
+    .loader-ring {
       position: absolute;
       right: 24px;
       bottom: 24px;
-      z-index: 8;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 12px 6px 8px;
-      border-radius: 999px;
-      background: rgba(18, 15, 13, 0.72);
-      border: 1px solid rgba(197, 160, 89, 0.3);
-      backdrop-filter: blur(10px);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-    }
-    .hud-ring {
-      width: 30px;
-      height: 30px;
+      width: 40px;
+      height: 40px;
+      z-index: 6;
       color: var(--accent-muted);
+      transition: opacity 0.4s var(--ease-out);
+    }
+    .hero-sticky.video-ready .loader-ring,
+    .hero-sticky.video-failed .loader-ring {
+      opacity: 0;
+      pointer-events: none;
     }
 
     .scroll-cue {
@@ -274,7 +291,7 @@
       left: 50%;
       bottom: 24px;
       transform: translateX(-50%);
-      z-index: 7;
+      z-index: 6;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -290,16 +307,16 @@
     .scroll-cue::after {
       content: "";
       width: 1px;
-      height: 26px;
+      height: 28px;
       background: linear-gradient(180deg, var(--accent-muted), transparent);
       animation: cuePulse 2.4s var(--ease-in-out) infinite -0.8s;
     }
     @keyframes cuePulse {
-      0%, 100% { transform: scaleY(0.7); opacity: 0.45; }
+      0%, 100% { transform: scaleY(0.7); opacity: 0.5; }
       50% { transform: scaleY(1); opacity: 1; }
     }
 
-    /* Полосы заголовков */
+    /* Caption bands */
     .band {
       position: absolute;
       inset: 0;
@@ -312,35 +329,31 @@
       padding: 24px clamp(16px, 5vw, 64px);
       pointer-events: none;
       opacity: 0;
-      /* Слой 3: тройная тень для читаемости поверх сцены */
       text-shadow: var(--tshadow);
       --k: 0;
     }
-
-    /* Слой 2: локальный радиальный скрим для каждой полосы */
+    /* Per-band radial scrim (Layer 2) */
     .band::before {
       content: "";
       position: absolute;
       inset: -4%;
       z-index: -1;
       pointer-events: none;
-      opacity: calc(0.28 + 0.72 * var(--k, 1));
-      background: radial-gradient(ellipse 72% 60% at 50% 50%, rgba(5, 5, 10, 0.72) 0%, rgba(5, 5, 10, 0.42) 48%, rgba(5, 5, 10, 0) 78%);
+      opacity: calc(0.25 + 0.75 * var(--k, 1));
+      background: radial-gradient(ellipse 74% 62% at 50% 50%, rgba(5, 5, 10, 0.68) 0%, rgba(5, 5, 10, 0.44) 46%, rgba(5, 5, 10, 0) 76%);
     }
-
     .band .btn {
       pointer-events: auto;
       text-shadow: none;
     }
-
     .band-title {
       font-family: var(--font-display);
-      font-size: clamp(2.8rem, 7.6vw, 6.4rem);
+      font-size: clamp(2.6rem, 7.2vw, 6.2rem);
       font-weight: 700;
-      line-height: 0.96;
+      line-height: 0.98;
       letter-spacing: 0.02em;
       text-transform: uppercase;
-      margin: 16px 0 18px;
+      margin: 14px 0 18px;
       max-width: 14ch;
     }
     .band-sub {
@@ -349,14 +362,8 @@
       max-width: 44ch;
       margin: 0 auto 28px;
     }
-    .band-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-    }
 
-    /* Хореография входа полос */
+    /* Text choreography helpers */
     .band[data-anim="rise"] .band-title {
       opacity: var(--k);
       transform: translateY(calc((1 - var(--k)) * 28px));
@@ -378,24 +385,31 @@
       transform: translateY(calc((1 - var(--k)) * 22px));
     }
     .band[data-anim="settle"] .band-sub {
-      opacity: clamp(0, (var(--k) - 0.4) * 2.4, 1);
+      opacity: clamp(0, (var(--k) - 0.45) * 2.5, 1);
     }
     .band[data-anim="settle"] .band-actions {
-      opacity: clamp(0, (var(--k) - 0.6) * 3.0, 1);
-      transform: translateY(calc((1 - clamp(0, (var(--k) - 0.6) * 3.0, 1)) * 14px));
+      opacity: clamp(0, (var(--k) - 0.65) * 3.2, 1);
+      transform: translateY(calc((1 - clamp(0, (var(--k) - 0.65) * 3.2, 1)) * 14px));
     }
 
-    /* Статичный Hero (для мобильных и reduced-motion) */
+    .band-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* Static Hero (for the 5 gates) */
     .hero-static {
       display: none;
       position: relative;
-      min-height: 92svh;
+      min-height: 92vh;
       padding: 120px 20px 64px;
       align-items: center;
       justify-content: center;
       text-align: center;
       background:
-        radial-gradient(ellipse 80% 60% at 50% 42%, rgba(197, 160, 89, 0.14), rgba(18, 15, 13, 0.94) 72%),
+        radial-gradient(ellipse 80% 60% at 50% 42%, rgba(197, 160, 89, 0.12), rgba(18, 15, 13, 0.92) 70%),
         linear-gradient(180deg, #1b1511 0%, var(--canvas) 100%);
       z-index: 1;
     }
@@ -404,6 +418,7 @@
       margin: 0 auto;
     }
 
+    /* Exact 5 static-hero gates in CSS */
     @media (max-width: 720px),
            (orientation: portrait) and (max-width: 1024px),
            (orientation: portrait) and (pointer: coarse),
@@ -414,10 +429,10 @@
     }
 
     @media (max-height: 560px) {
-      .scroll-cue, .hud-ring-wrap { display: none; }
+      .scroll-cue, .loader-ring { display: none; }
     }
 
-    /* ==================== ОСНОВНЫЕ СЕКЦИИ ==================== */
+    /* Main content sections */
     main {
       position: relative;
       z-index: 2;
@@ -425,40 +440,41 @@
     }
 
     .section {
-      padding: clamp(68px, 9vw, 116px) clamp(16px, 5vw, 48px);
-      max-width: 1200px;
+      padding: clamp(64px, 9vw, 112px) clamp(16px, 5vw, 48px);
+      max-width: 1180px;
       margin: 0 auto;
     }
     .section-border {
       border-top: 1px solid rgba(197, 160, 89, 0.16);
     }
+
     .section-head {
       margin-bottom: clamp(32px, 5vw, 52px);
     }
     .section-kicker {
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent-muted);
       margin-bottom: 10px;
     }
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 4.6vw, 3.6rem);
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
       font-weight: 700;
       text-transform: uppercase;
-      line-height: 1.04;
+      line-height: 1.05;
       margin: 0 0 12px;
-      max-width: 20ch;
+      max-width: 18ch;
     }
     .section-lede {
       color: var(--text-secondary);
-      max-width: 58ch;
+      max-width: 56ch;
       margin: 0;
     }
 
-    /* Плавное появление блоков */
+    /* Reveal animation */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -469,15 +485,15 @@
       transform: translateY(0);
     }
 
-    /* 01. Услуги + квиз */
+    /* 01. Quiz + Price List */
     .services-layout {
       display: grid;
       gap: 32px;
       grid-template-columns: 1fr;
     }
-    @media (min-width: 920px) {
+    @media (min-width: 900px) {
       .services-layout {
-        grid-template-columns: 370px 1fr;
+        grid-template-columns: 360px 1fr;
         align-items: start;
       }
     }
@@ -505,7 +521,7 @@
       text-align: left;
       padding: 13px 16px;
       background: var(--panel-elev);
-      border: 1px solid rgba(197, 160, 89, 0.22);
+      border: 1px solid rgba(197, 160, 89, 0.2);
       border-radius: 4px;
       color: var(--text-primary);
       font-family: var(--font-body);
@@ -516,7 +532,7 @@
     .quiz-opt:hover,
     .quiz-opt.active {
       border-color: var(--accent-muted);
-      background: rgba(197, 160, 89, 0.14);
+      background: rgba(197, 160, 89, 0.12);
     }
     .quiz-result {
       margin-top: 18px;
@@ -528,18 +544,19 @@
       font-size: 1.35rem;
       text-transform: uppercase;
       color: var(--accent-muted);
-      margin: 0 0 4px;
+      margin: 0 0 6px;
     }
     .quiz-result-meta {
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--text-secondary);
-      margin: 0 0 16px;
+      margin: 0 0 14px;
     }
 
     .price-list {
       display: flex;
       flex-direction: column;
+      gap: 2px;
       background: var(--panel);
       border: 1px solid var(--brass-soft);
       border-radius: 6px;
@@ -554,8 +571,12 @@
       border-bottom: 1px solid rgba(197, 160, 89, 0.12);
       transition: background-color 0.25s var(--ease-out);
     }
-    .price-row:last-child { border-bottom: none; }
-    .price-row:hover { background: var(--panel-elev); }
+    .price-row:last-child {
+      border-bottom: none;
+    }
+    .price-row:hover {
+      background: var(--panel-elev);
+    }
     .price-name {
       font-weight: 600;
       font-size: 1.05rem;
@@ -583,7 +604,7 @@
       color: var(--text-secondary);
     }
 
-    /* 02. Барберы */
+    /* 02. Barbers */
     .barbers-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -596,67 +617,20 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
-    }
-    .barber-card:hover {
-      border-color: var(--accent-muted);
-      transform: translateY(-2px);
     }
     .barber-photo {
       aspect-ratio: 4 / 5;
-      position: relative;
-      overflow: hidden;
       background:
-        radial-gradient(circle at 50% 32%, rgba(197, 160, 89, 0.18), transparent 58%),
-        radial-gradient(circle at 80% 80%, rgba(158, 42, 43, 0.14), transparent 50%),
+        radial-gradient(circle at 50% 35%, rgba(197, 160, 89, 0.16), transparent 60%),
         linear-gradient(160deg, #251d18 0%, #14100d 100%);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      padding: 20px;
       text-align: center;
       border-bottom: 1px solid var(--brass-soft);
-    }
-    .barber-photo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-      transition: transform 0.6s var(--ease-out);
-    }
-    .barber-card:hover .barber-photo img {
-      transform: scale(1.04);
-    }
-    .barber-fallback {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 20px;
-    }
-    .barber-initials {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      border: 1px solid var(--brass-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      color: var(--accent-muted);
-      letter-spacing: 0.06em;
-      background: rgba(18, 15, 13, 0.58);
-    }
-    .barber-fallback-label {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 0.78rem;
       color: var(--text-secondary);
     }
     .barber-body {
@@ -673,7 +647,7 @@
     }
     .barber-role {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--accent-muted);
       margin: 0 0 12px;
       text-transform: uppercase;
@@ -685,7 +659,7 @@
       flex: 1;
     }
 
-    /* 03. Галерея работ */
+    /* 03. Gallery */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -694,14 +668,12 @@
     .gallery-item {
       position: relative;
       aspect-ratio: 4 / 5;
-      overflow: hidden;
       background:
-        radial-gradient(circle at 65% 28%, rgba(158, 42, 43, 0.16), transparent 55%),
-        radial-gradient(circle at 25% 75%, rgba(197, 160, 89, 0.12), transparent 55%),
+        radial-gradient(circle at 65% 25%, rgba(158, 42, 43, 0.16), transparent 55%),
         linear-gradient(145deg, #241c17 0%, #14100d 100%);
       border: 1px solid var(--brass-soft);
       border-radius: 6px;
-      padding: 0;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -714,29 +686,6 @@
       border-color: var(--accent-muted);
       transform: translateY(-2px);
     }
-    .gallery-item img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      transition: transform 0.6s var(--ease-out);
-    }
-    .gallery-item:hover img {
-      transform: scale(1.05);
-    }
-    .gallery-overlay {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 48px 20px 20px;
-      background: linear-gradient(180deg, rgba(18, 15, 13, 0) 0%, rgba(18, 15, 13, 0.78) 55%, rgba(18, 15, 13, 0.94) 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
     .gallery-tag {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -745,49 +694,36 @@
       margin-bottom: 6px;
     }
     .gallery-caption {
-      font-size: 0.96rem;
-      font-weight: 600;
-      margin: 0 0 4px;
-    }
-    .gallery-hint {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin: 0;
     }
 
-    /* Лайтбокс */
+    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 500;
       background: rgba(10, 8, 7, 0.92);
-      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 24px;
     }
-    .lightbox.open { display: flex; }
+    .lightbox.open {
+      display: flex;
+    }
     .lightbox-box {
       max-width: 560px;
       width: 100%;
       background: var(--panel);
       border: 1px solid var(--brass-border);
       border-radius: 6px;
-      padding: 24px;
+      padding: 28px;
       text-align: center;
     }
-    .lightbox-img {
-      width: 100%;
-      max-height: 58vh;
-      object-fit: cover;
-      border-radius: 4px;
-      margin-bottom: 16px;
-      border: 1px solid var(--brass-soft);
-      display: none;
-    }
 
-    /* 04. Два адреса */
+    /* 04. Locations */
     .locations-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -811,7 +747,9 @@
       font-size: 0.95rem;
       color: var(--text-secondary);
     }
-    .loc-row strong { color: var(--text-primary); }
+    .loc-row strong {
+      color: var(--text-primary);
+    }
     .loc-row a {
       color: var(--text-primary);
       text-decoration: none;
@@ -864,18 +802,18 @@
       color: var(--text-secondary);
       font-size: 0.95rem;
     }
-    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-a {
+      display: block;
+    }
 
-    /* 06. Футер и реквизиты */
+    /* 06. Footer & Legal */
     footer {
       border-top: 1px solid var(--brass-soft);
       background: #0e0b09;
       padding: 48px clamp(16px, 5vw, 48px) 36px;
-      position: relative;
-      z-index: 2;
     }
     .footer-inner {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -909,12 +847,14 @@
       cursor: pointer;
     }
     .footer-links a:hover,
-    .footer-links button:hover { color: var(--text-primary); }
+    .footer-links button:hover {
+      color: var(--text-primary);
+    }
     .footer-bottom {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 32px auto 0;
       padding-top: 20px;
-      border-top: 1px solid rgba(197, 160, 89, 0.14);
+      border-top: 1px solid rgba(197, 160, 89, 0.12);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -923,23 +863,25 @@
       color: var(--text-secondary);
     }
 
-    /* Cookie-баннер с двумя абсолютно равными кнопками */
+    /* Cookie banner with strictly equal buttons */
     .cookie-banner {
       position: fixed;
       left: 16px;
       right: 16px;
       bottom: 16px;
-      max-width: 520px;
+      max-width: 560px;
       margin: 0 auto;
       z-index: 400;
       background: #181310;
       border: 1px solid var(--brass-border);
       border-radius: 6px;
       padding: 18px 20px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
       display: none;
     }
-    .cookie-banner.show { display: block; }
+    .cookie-banner.show {
+      display: block;
+    }
     .cookie-text {
       font-size: 0.88rem;
       color: var(--text-secondary);
@@ -984,56 +926,57 @@
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <div class="env-bg" aria-hidden="true"></div>
 
-  <!-- Фиксированная навигация -->
   <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
     <a class="brand" href="#top">
       <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="7" y="4" width="18" height="24" rx="2" fill="none" stroke="#C5A059" stroke-width="2" />
-        <line x1="7" y1="11" x2="25" y2="11" stroke="#9E2A2B" stroke-width="2" />
-        <line x1="7" y1="21" x2="25" y2="21" stroke="#9E2A2B" stroke-width="2" />
+        <rect x="7" y="4" width="18" height="24" rx="2" fill="none" stroke="#C5A059" stroke-width="2"/>
+        <line x1="7" y1="11" x2="25" y2="11" stroke="#9E2A2B" stroke-width="2"/>
+        <line x1="7" y1="21" x2="25" y2="21" stroke="#9E2A2B" stroke-width="2"/>
       </svg>
-      <span>Iron &amp; Oak</span>
+      <span>Black Barrel</span>
     </a>
     <div class="nav-links">
       <a href="#services">Услуги и цены</a>
       <a href="#barbers">Барберы</a>
       <a href="#gallery">Работы</a>
       <a href="#locations">Адреса</a>
-      <a href="#faq">FAQ</a>
+      <a href="#faq">Вопросы</a>
     </div>
     <a class="btn btn-primary btn-sm" href="https://n85881.yclients.com/" target="_blank" rel="noopener">Записаться онлайн</a>
   </nav>
 
-  <!-- Первый экран -->
   <header id="top">
-    <!-- Scrub Hero 400vh -->
-    <section class="hero-scrub" id="heroScrub" aria-label="Виртуальный вход в барбершоп Iron &amp; Oak">
+    <!-- Scrub Hero for desktop -->
+    <section class="hero-scrub" id="heroScrub" aria-label="Виртуальный вход в барбершоп Black Barrel">
       <div class="hero-sticky" id="heroStage">
-        <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
-        <div class="global-scrim" aria-hidden="true"></div>
+        <div class="hero-poster" id="heroPoster" aria-hidden="true"></div>
+        <canvas class="hero-fallback-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+        <video class="hero-video" id="heroVideo" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+        <div class="scrim" aria-hidden="true"></div>
 
-        <!-- Полоса 1: 0.00-0.22 -->
+        <svg class="loader-ring" id="loaderRing" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(197,160,89,0.2)" stroke-width="2"/>
+          <circle id="ringArc" cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="126" style="stroke-dashoffset:126;transform:rotate(-90deg);transform-origin:center"/>
+        </svg>
+
         <div class="band" data-start="0.00" data-end="0.22" data-anim="rise">
           <span class="chip">Минск · Уручье</span>
-          <h1 class="band-title">Iron &amp; Oak. Уручье.</h1>
+          <h1 class="band-title">Black Barrel. Уручье.</h1>
           <p class="band-sub">Тёмное дерево, кожа, латунь и мужская классика. Зайдите на стрижку без спешки.</p>
         </div>
 
-        <!-- Полоса 2: 0.26-0.48 -->
         <div class="band" data-start="0.26" data-end="0.48" data-anim="drift">
           <span class="chip">Сервис</span>
           <h2 class="band-title">Стрижка и борода без спешки.</h2>
           <p class="band-sub">Мытьё головы, консультация по форме и укладка уже включены в визит.</p>
         </div>
 
-        <!-- Полоса 3: 0.52-0.74 -->
         <div class="band" data-start="0.52" data-end="0.74" data-anim="approach">
           <span class="chip">Два филиала</span>
           <h2 class="band-title">Рядом с метро Уручье.</h2>
           <p class="band-sub">Проспект Независимости, 177 и улица Ложинская, 22. Ежедневно с 10:00 до 21:00.</p>
         </div>
 
-        <!-- Полоса 4: 0.78-1.00 -->
         <div class="band" data-start="0.78" data-end="1.00" data-anim="settle">
           <span class="chip">Онлайн-запись</span>
           <h2 class="band-title">Ваше кресло готово.</h2>
@@ -1044,44 +987,37 @@
           </div>
         </div>
 
-        <div class="scroll-cue" id="scrollCue" aria-hidden="true">Листайте вниз</div>
-        <div class="hud-ring-wrap" aria-hidden="true">
-          <svg class="hud-ring" viewBox="0 0 36 36">
-            <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(197,160,89,0.22)" stroke-width="2" />
-            <circle id="ringArc" cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)" />
-          </svg>
-          <span id="hudPercent">0%</span>
-        </div>
+        <div class="scroll-cue" aria-hidden="true">Листайте вниз</div>
       </div>
     </section>
 
-    <!-- Статичный Hero для мобильных и reduced-motion -->
-    <section class="hero-static" aria-label="Главный экран Iron &amp; Oak">
+    <!-- Static Hero for mobile & reduced motion (exact 5 gates) -->
+    <section class="hero-static" aria-label="Главный экран Black Barrel">
       <div class="hero-static-inner">
         <span class="chip">Минск · Уручье</span>
-        <h1 class="band-title" style="margin-left:auto;margin-right:auto;">Iron &amp; Oak. Уручье.</h1>
+        <h1 class="band-title" style="margin-left:auto;margin-right:auto;">Black Barrel</h1>
         <p class="band-sub">Мужские стрижки, моделирование бороды и королевское бритьё в двух филиалах у метро Уручье.</p>
         <div class="band-actions">
           <a class="btn btn-primary" href="https://n85881.yclients.com/" target="_blank" rel="noopener">Записаться онлайн</a>
-          <a class="btn btn-outline" href="#services">Подобрать услугу</a>
+          <a class="btn btn-outline" href="#services">Цены и подбор</a>
         </div>
       </div>
     </section>
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- 01. Услуги и цены + интерактивный подбор -->
+    <!-- 01. Services + Quiz -->
     <section class="section section-border" id="services">
       <div class="section-head reveal">
         <div class="section-kicker">01 · Прайс и подбор</div>
         <h2 class="section-title">Услуги и цены</h2>
-        <p class="section-lede">Перед началом работы мастер проведёт короткую консультацию и поможет подобрать форму под ваш стиль.</p>
+        <p class="section-lede">Ориентировочный демонстрационный прайс. Перед стартом мастер проведёт короткую консультацию и поможет выбрать форму.</p>
       </div>
 
       <div class="services-layout">
         <div class="quiz-card reveal" aria-live="polite">
           <h3 class="quiz-title">Подбор для первого визита</h3>
-          <p class="price-desc">Выберите цель визита, и мы порекомендуем точную услугу.</p>
+          <p class="price-desc">Выберите цель визита, и мы подскажем оптимальную услугу.</p>
           <div class="quiz-options">
             <button type="button" class="quiz-opt active" data-service="Мужская стрижка" data-meta="50 BYN · 60 мин">Освежить стрижку и не тратить много времени</button>
             <button type="button" class="quiz-opt" data-service="Стрижка + моделирование бороды" data-meta="85 BYN · 90 мин">Привести в порядок волосы и бороду к событию</button>
@@ -1160,22 +1096,16 @@
       </div>
     </section>
 
-    <!-- 02. Барберы -->
+    <!-- 02. Barbers -->
     <section class="section section-border" id="barbers">
       <div class="section-head reveal">
         <div class="section-kicker">02 · Команда</div>
         <h2 class="section-title">Барберы</h2>
-        <p class="section-lede">Опытные мастера, которые подберут форму под структуру волос и расскажут, как легко укладывать стрижку дома.</p>
+        <p class="section-lede">При финальной сборке сюда подставляются настоящие фотографии мастеров из папки /photos.</p>
       </div>
       <div class="barbers-grid">
         <article class="barber-card reveal">
-          <div class="barber-photo">
-            <img src="f1846a9b-0641-49ea-a36d-860c0089a424.webp" alt="Артём Волков, старший барбер" loading="lazy" onerror="this.style.display='none';" />
-            <div class="barber-fallback">
-              <div class="barber-initials">АВ</div>
-              <span class="barber-fallback-label">Старший барбер</span>
-            </div>
-          </div>
+          <div class="barber-photo" style="padding:0;"><img src="f1846a9b-0641-49ea-a36d-860c0089a424.webp" alt="Артём Волков" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;"></div>
           <div class="barber-body">
             <h3 class="barber-name">Артём Волков</h3>
             <p class="barber-role">Старший барбер · стаж 7 лет</p>
@@ -1184,13 +1114,7 @@
           </div>
         </article>
         <article class="barber-card reveal">
-          <div class="barber-photo">
-            <img src="barber-2.jpg.webp" alt="Максим Соколов, барбер" loading="lazy" onerror="this.style.display='none';" />
-            <div class="barber-fallback">
-              <div class="barber-initials">МС</div>
-              <span class="barber-fallback-label">Барбер</span>
-            </div>
-          </div>
+          <div class="barber-photo" style="padding:0;"><img src="barber-2.jpg.webp" alt="Максим Соколов" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;"></div>
           <div class="barber-body">
             <h3 class="barber-name">Максим Соколов</h3>
             <p class="barber-role">Барбер · стаж 5 лет</p>
@@ -1199,13 +1123,7 @@
           </div>
         </article>
         <article class="barber-card reveal">
-          <div class="barber-photo">
-            <img src="work-2.jpg.webp" alt="Денис Ковалёв, топ-барбер" loading="lazy" onerror="this.style.display='none';" />
-            <div class="barber-fallback">
-              <div class="barber-initials">ДК</div>
-              <span class="barber-fallback-label">Топ-барбер</span>
-            </div>
-          </div>
+          <div class="barber-photo" style="padding:0;"><img src="work-2.jpg.webp" alt="Денис Ковалёв" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;"></div>
           <div class="barber-body">
             <h3 class="barber-name">Денис Ковалёв</h3>
             <p class="barber-role">Топ-барбер · стаж 8 лет</p>
@@ -1216,50 +1134,46 @@
       </div>
     </section>
 
-    <!-- 03. Галерея работ -->
+    <!-- 03. Gallery -->
     <section class="section section-border" id="gallery">
       <div class="section-head reveal">
         <div class="section-kicker">03 · Портфолио</div>
         <h2 class="section-title">Галерея работ</h2>
-        <p class="section-lede">Примеры стрижек и оформления бороды наших мастеров. Нажмите на карточку, чтобы открыть просмотр.</p>
+        <p class="section-lede">Место для реальных фотографий стрижек и оформления бороды из папки /photos. Нажмите на карточку для просмотра.</p>
       </div>
       <div class="gallery-grid">
-        <button type="button" class="gallery-item reveal" data-img="work-1.jpg.webp" data-title="Классический сайд-парт + окантовка" data-desc="Чёткий пробор и аккуратная окантовка опасным лезвием.">
-          <img src="work-1.jpg.webp" alt="Классический сайд-парт + окантовка" loading="lazy" onerror="this.style.display='none';" />
-          <div class="gallery-overlay">
+        <button type="button" class="gallery-item reveal" style="padding:0;overflow:hidden;" data-img="work-1.jpg.webp" data-title="Классический сайд-парт" data-desc="Чёткий пробор и окантовка опасным лезвием.">
+          <img src="work-1.jpg.webp" alt="Классический сайд-парт" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;">
+          <div style="position:relative;z-index:2;width:100%;padding:20px;background:linear-gradient(180deg,transparent,rgba(18,15,13,0.92));">
             <span class="gallery-tag">Стрижка</span>
             <p class="gallery-caption">Классический сайд-парт + окантовка</p>
-            <span class="gallery-hint">Нажмите для просмотра</span>
           </div>
         </button>
-        <button type="button" class="gallery-item reveal" data-img="barber-3.jpg.webp" data-title="Низкий фейд с текстурой" data-desc="Плавный переход с текстурированным верхом и естественной укладкой.">
-          <img src="barber-3.jpg.webp" alt="Низкий фейд с текстурой" loading="lazy" onerror="this.style.display='none';" />
-          <div class="gallery-overlay">
+        <button type="button" class="gallery-item reveal" style="padding:0;overflow:hidden;" data-img="barber-3.jpg.webp" data-title="Низкий фейд" data-desc="Плавный переход с текстурированным верхом.">
+          <img src="barber-3.jpg.webp" alt="Низкий фейд" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;">
+          <div style="position:relative;z-index:2;width:100%;padding:20px;background:linear-gradient(180deg,transparent,rgba(18,15,13,0.92));">
             <span class="gallery-tag">Фейд</span>
             <p class="gallery-caption">Низкий фейд с текстурой</p>
-            <span class="gallery-hint">Нажмите для просмотра</span>
           </div>
         </button>
-        <button type="button" class="gallery-item reveal" data-img="barber-1.jpg.webp" data-title="Моделирование густой бороды" data-desc="Плотная форма с распариванием горячим полотенцем и чёткими линиями.">
-          <img src="barber-1.jpg.webp" alt="Моделирование густой бороды" loading="lazy" onerror="this.style.display='none';" />
-          <div class="gallery-overlay">
+        <button type="button" class="gallery-item reveal" style="padding:0;overflow:hidden;" data-img="barber-1.jpg.webp" data-title="Моделирование бороды" data-desc="Плотная форма с распариванием горячим полотенцем.">
+          <img src="barber-1.jpg.webp" alt="Моделирование бороды" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;">
+          <div style="position:relative;z-index:2;width:100%;padding:20px;background:linear-gradient(180deg,transparent,rgba(18,15,13,0.92));">
             <span class="gallery-tag">Борода</span>
             <p class="gallery-caption">Моделирование густой бороды</p>
-            <span class="gallery-hint">Нажмите для просмотра</span>
           </div>
         </button>
-        <button type="button" class="gallery-item reveal" data-img="cb09bc62-4e71-4b69-ba6d-3db1d9e43ce1.webp" data-title="Удлинённая стрижка ножницами" data-desc="Работа ножницами без машинки с лёгкой естественной текстурой.">
-          <img src="cb09bc62-4e71-4b69-ba6d-3db1d9e43ce1.webp" alt="Удлинённая стрижка ножницами" loading="lazy" onerror="this.style.display='none';" />
-          <div class="gallery-overlay">
+        <button type="button" class="gallery-item reveal" style="padding:0;overflow:hidden;" data-img="cb09bc62-4e71-4b69-ba6d-3db1d9e43ce1.webp" data-title="Удлинённая стрижка" data-desc="Работа ножницами без машинки с естественной укладкой.">
+          <img src="cb09bc62-4e71-4b69-ba6d-3db1d9e43ce1.webp" alt="Удлинённая стрижка" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;">
+          <div style="position:relative;z-index:2;width:100%;padding:20px;background:linear-gradient(180deg,transparent,rgba(18,15,13,0.92));">
             <span class="gallery-tag">Ножницы</span>
             <p class="gallery-caption">Удлинённая стрижка ножницами</p>
-            <span class="gallery-hint">Нажмите для просмотра</span>
           </div>
         </button>
       </div>
     </section>
 
-    <!-- 04. Два адреса в Уручье -->
+    <!-- 04. Locations -->
     <section class="section section-border" id="locations">
       <div class="section-head reveal">
         <div class="section-kicker">04 · Контакты</div>
@@ -1275,7 +1189,7 @@
           <p class="loc-row"><strong>Парковка:</strong> Бесплатная городская парковка вдоль здания</p>
           <div class="loc-actions">
             <a class="btn btn-primary btn-sm" href="https://n85881.yclients.com/" target="_blank" rel="noopener">Записаться сюда</a>
-            <a class="btn btn-outline btn-sm" href="https://yandex.by/maps/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9D%D0%B5%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8%20177" target="_blank" rel="noopener">Маршрут</a>
+            <a class="btn btn-outline btn-sm" href="https://yandex.by/maps/?text=Минск%20проспект%20Независимости%20177" target="_blank" rel="noopener">Маршрут</a>
           </div>
         </div>
         <div class="loc-card reveal">
@@ -1286,13 +1200,13 @@
           <p class="loc-row"><strong>Парковка:</strong> Удобный заезд во двор, обычно есть места</p>
           <div class="loc-actions">
             <a class="btn btn-primary btn-sm" href="https://n85881.yclients.com/" target="_blank" rel="noopener">Записаться сюда</a>
-            <a class="btn btn-outline btn-sm" href="https://yandex.by/maps/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9B%D0%BE%D0%B6%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%2022" target="_blank" rel="noopener">Маршрут</a>
+            <a class="btn btn-outline btn-sm" href="https://yandex.by/maps/?text=Минск%20улица%20Ложинская%2022" target="_blank" rel="noopener">Маршрут</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 05. Частые вопросы (FAQ) -->
+    <!-- 05. FAQ -->
     <section class="section section-border" id="faq">
       <div class="section-head reveal">
         <div class="section-kicker">05 · Частые вопросы</div>
@@ -1338,14 +1252,14 @@
     </section>
   </main>
 
-  <!-- 06. Футер и реквизиты -->
+  <!-- 06. Footer & Legal -->
   <footer>
     <div class="footer-inner">
       <div>
-        <p class="footer-head">Реквизиты</p>
-        <p style="margin:0 0 6px;">ООО «Айрон энд Оук»</p>
-        <p style="margin:0 0 6px;">УНП: 193847261</p>
-        <p style="margin:0;">220125, г. Минск, пр-т Независимости, 177, пом. 14</p>
+        <p class="footer-head">Реквизиты (демо)</p>
+        <p style="margin:0 0 6px;">ООО «Блэк Баррел»</p>
+        <p style="margin:0 0 6px;">УНП: 193000000</p>
+        <p style="margin:0;">220125, г. Минск, пр-т Независимости, 177, пом. 12</p>
       </div>
       <div>
         <p class="footer-head">Документы</p>
@@ -1356,28 +1270,27 @@
         </div>
       </div>
       <div>
-        <p class="footer-head">Онлайн-запись</p>
+        <p class="footer-head">Запись</p>
         <p style="margin:0 0 14px;">Ежедневно с 10:00 до 21:00</p>
         <a class="btn btn-primary btn-sm" href="https://n85881.yclients.com/" target="_blank" rel="noopener">Записаться онлайн</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Iron &amp; Oak · Минск, Уручье</span>
-      <span>Официальный сайт барбершопа</span>
+      <span>© 2026 Black Barrel · Минск, Уручье</span>
+      <span>Демонстрационная версия с временными данными</span>
     </div>
   </footer>
 
-  <!-- Лайтбокс галереи -->
+  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
     <div class="lightbox-box">
-      <img class="lightbox-img" id="lbImg" src="" alt="" onerror="this.style.display='none';" />
       <h3 class="loc-title" id="lbTitle" style="margin-bottom:8px;"></h3>
       <p style="color:var(--text-secondary);margin:0 0 20px;" id="lbDesc"></p>
       <button type="button" class="btn btn-outline btn-sm" id="lbClose">Закрыть</button>
     </div>
   </div>
 
-  <!-- Cookie-баннер с двумя абсолютно равными кнопками -->
+  <!-- Cookie banner with equal buttons -->
   <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Настройки файлов cookie">
     <p class="cookie-text">Мы используем файлы cookie для корректной работы сайта и сохранения ваших настроек. Вы можете принять или отклонить их.</p>
     <div class="cookie-actions">
@@ -1388,20 +1301,18 @@
 
   <script>
     (() => {
-      'use strict';
-
-      // Пауза анимаций при скрытой вкладке
+      // Tab visibility pause
       document.addEventListener('visibilitychange', () => {
         document.body.classList.toggle('paused', document.hidden);
       });
 
-      // Фон шапки при скролле
+      // Sticky nav background
       const nav = document.getElementById('siteNav');
       addEventListener('scroll', () => {
         nav.classList.toggle('scrolled', scrollY > 40);
       }, { passive: true });
 
-      // Плавное появление секций
+      // Reveal observer
       const reveals = document.querySelectorAll('.reveal');
       const revObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -1413,7 +1324,7 @@
       }, { threshold: 0.12 });
       reveals.forEach((el) => revObserver.observe(el));
 
-      // Квиз подбора услуги для первого визита
+      // Quiz
       const quizOpts = document.querySelectorAll('.quiz-opt');
       const quizName = document.getElementById('quizName');
       const quizMeta = document.getElementById('quizMeta');
@@ -1426,7 +1337,7 @@
         });
       });
 
-      // Аккордеон FAQ
+      // FAQ accordion
       document.querySelectorAll('.faq-q').forEach((btn) => {
         btn.addEventListener('click', () => {
           const item = btn.parentElement;
@@ -1436,20 +1347,12 @@
         });
       });
 
-      // Лайтбокс галереи
+      // Lightbox
       const lightbox = document.getElementById('lightbox');
-      const lbImg = document.getElementById('lbImg');
       const lbTitle = document.getElementById('lbTitle');
       const lbDesc = document.getElementById('lbDesc');
       document.querySelectorAll('.gallery-item').forEach((item) => {
         item.addEventListener('click', () => {
-          if (item.dataset.img) {
-            lbImg.src = item.dataset.img;
-            lbImg.alt = item.dataset.title || '';
-            lbImg.style.display = 'block';
-          } else {
-            lbImg.style.display = 'none';
-          }
           lbTitle.textContent = item.dataset.title;
           lbDesc.textContent = item.dataset.desc;
           lightbox.classList.add('open');
@@ -1459,33 +1362,27 @@
       lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) lightbox.classList.remove('open');
       });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
-          lightbox.classList.remove('open');
-        }
-      });
 
-      // Cookie-баннер (localStorage)
+      // Cookie banner
       const cookieBanner = document.getElementById('cookieBanner');
-      const COOKIE_KEY = 'io_cookie_choice_v1';
-      let stored = null;
-      try { stored = localStorage.getItem(COOKIE_KEY); } catch (e) {}
-      if (!stored) cookieBanner.classList.add('show');
-
+      const COOKIE_KEY = 'bb_cookie_choice';
+      if (!localStorage.getItem(COOKIE_KEY)) {
+        cookieBanner.classList.add('show');
+      }
       document.getElementById('cookieAccept').addEventListener('click', () => {
-        try { localStorage.setItem(COOKIE_KEY, 'accepted'); } catch (e) {}
+        localStorage.setItem(COOKIE_KEY, 'accepted');
         cookieBanner.classList.remove('show');
       });
       document.getElementById('cookieReject').addEventListener('click', () => {
-        try { localStorage.setItem(COOKIE_KEY, 'rejected'); } catch (e) {}
+        localStorage.setItem(COOKIE_KEY, 'rejected');
         cookieBanner.classList.remove('show');
       });
       document.getElementById('resetCookie').addEventListener('click', () => {
-        try { localStorage.removeItem(COOKIE_KEY); } catch (e) {}
+        localStorage.removeItem(COOKIE_KEY);
         cookieBanner.classList.add('show');
       });
 
-      // ==================== SCRUB HERO ENGINE (10k-websites) ====================
+      // Scrub Hero Engine (10k-websites standard)
       const GATES = [
         '(max-width: 720px)',
         '(orientation: portrait) and (max-width: 1024px)',
@@ -1495,12 +1392,12 @@
       ];
 
       const heroScrub = document.getElementById('heroScrub');
+      const stage = document.getElementById('heroStage');
+      const video = document.getElementById('heroVideo');
+      const posterLayer = document.getElementById('heroPoster');
       const canvas = document.getElementById('heroCanvas');
       const ctx = canvas.getContext('2d');
-      const hudPercent = document.getElementById('hudPercent');
       const ringArc = document.getElementById('ringArc');
-      const RING_CIRC = 94.25;
-      const scrollCue = document.getElementById('scrollCue');
 
       const bands = [...document.querySelectorAll('.band')].map((el) => ({
         el,
@@ -1510,15 +1407,6 @@
         k: -1
       }));
 
-      // Детерминированные частицы пыли в лучах света
-      const dustMotes = Array.from({ length: 42 }, (_, i) => ({
-        x: ((i * 73) % 100) / 100,
-        y: ((i * 41) % 100) / 100,
-        r: 0.9 + (i % 3) * 0.65,
-        speed: 0.015 + (i % 5) * 0.006,
-        alpha: 0.16 + (i % 4) * 0.08
-      }));
-
       let scrubOn = false;
       let heroInit = false;
       let heroOnScreen = true;
@@ -1526,6 +1414,8 @@
       let shown = 0;
       let rafId = null;
       let lastTick = 0;
+      let seekBusy = false;
+      let pendingTime = null;
       let loadK = 0;
 
       const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -1540,193 +1430,98 @@
         return clamp(-rect.top / max, 0, 1);
       }
 
+      // Stylized architectural fallback canvas until assets/hero-scrub.mp4 is added
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = canvas.parentElement.clientWidth;
-        const h = canvas.parentElement.clientHeight;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
+        canvas.width = Math.floor(canvas.clientWidth * dpr);
+        canvas.height = Math.floor(canvas.clientHeight * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        drawScene(shown);
+        drawFallbackScene(shown);
       }
 
-      function drawScene(p) {
-        const w = canvas.parentElement.clientWidth;
-        const h = canvas.parentElement.clientHeight;
+      function drawFallbackScene(p) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
         if (!w || !h) return;
 
-        ctx.fillStyle = '#120F0D';
+        const zoom = 1 + p * 0.55;
+        ctx.clearRect(0, 0, w, h);
+
+        // Dark wood room base
+        const bg = ctx.createRadialGradient(w * 0.5, h * 0.44, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+        bg.addColorStop(0, '#2c2119');
+        bg.addColorStop(0.55, '#19130f');
+        bg.addColorStop(1, '#0d0a08');
+        ctx.fillStyle = bg;
         ctx.fillRect(0, 0, w, h);
 
         ctx.save();
-
-        // Плавный проезд камеры вперёд к креслу
-        const zoom = 1 + p * 0.52;
-        const panY = -p * h * 0.035;
-        ctx.translate(w / 2, h / 2 + panY);
+        ctx.translate(w / 2, h / 2);
         ctx.scale(zoom, zoom);
         ctx.translate(-w / 2, -h / 2);
 
-        // Тёплый свет в центре зала
-        const glow = ctx.createRadialGradient(w * 0.5, h * 0.44, 10, w * 0.5, h * 0.44, Math.max(w, h) * 0.65);
-        glow.addColorStop(0, `rgba(197, 160, 89, ${0.24 + p * 0.12})`);
-        glow.addColorStop(0.38, 'rgba(64, 43, 28, 0.34)');
-        glow.addColorStop(0.75, 'rgba(26, 21, 18, 0.72)');
-        glow.addColorStop(1, 'rgba(18, 15, 13, 0.96)');
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, w, h);
-
-        // Перспективные деревянные панели по бокам
-        ctx.strokeStyle = 'rgba(197, 160, 89, 0.09)';
+        // Perspective wood panels
+        ctx.strokeStyle = 'rgba(197, 160, 89, 0.14)';
         ctx.lineWidth = 1;
-        const vpX = w * 0.5;
-        const vpY = h * 0.45;
-        for (let i = 0; i <= 10; i++) {
-          const t = i / 10;
-          ctx.beginPath();
-          ctx.moveTo(0, h * t);
-          ctx.lineTo(vpX - w * 0.18, vpY + (t - 0.5) * h * 0.36);
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(w, h * t);
-          ctx.lineTo(vpX + w * 0.18, vpY + (t - 0.5) * h * 0.36);
-          ctx.stroke();
+        for (let i = 1; i <= 5; i++) {
+          const padX = w * 0.08 * i;
+          const padY = h * 0.06 * i;
+          ctx.strokeRect(padX, padY, w - padX * 2, h - padY * 2);
         }
 
-        // Задняя стена из тёмного дерева
-        const wallW = w * 0.46;
-        const wallH = h * 0.58;
-        const wallX = (w - wallW) / 2;
-        const wallY = h * 0.16;
-        ctx.fillStyle = '#1A1512';
-        ctx.fillRect(wallX, wallY, wallW, wallH);
-
-        ctx.strokeStyle = 'rgba(10, 8, 7, 0.68)';
-        ctx.lineWidth = 1.5;
-        const planks = 14;
-        for (let i = 1; i < planks; i++) {
-          const px = wallX + (wallW / planks) * i;
+        // Warm brass sconces
+        const sconcePositions = [w * 0.28, w * 0.72];
+        sconcePositions.forEach((sx) => {
+          const glow = ctx.createRadialGradient(sx, h * 0.36, 4, sx, h * 0.36, 130);
+          glow.addColorStop(0, 'rgba(197, 160, 89, 0.38)');
+          glow.addColorStop(1, 'rgba(197, 160, 89, 0)');
+          ctx.fillStyle = glow;
           ctx.beginPath();
-          ctx.moveTo(px, wallY);
-          ctx.lineTo(px, wallY + wallH);
-          ctx.stroke();
-        }
+          ctx.arc(sx, h * 0.36, 130, 0, Math.PI * 2);
+          ctx.fill();
+        });
 
-        // Зеркало в латунной раме
-        const mirrorW = Math.min(w * 0.23, 230);
-        const mirrorH = mirrorW * 1.3;
-        const mirrorX = (w - mirrorW) / 2;
-        const mirrorY = h * 0.23;
-
-        const mGrad = ctx.createLinearGradient(mirrorX, mirrorY, mirrorX + mirrorW, mirrorY + mirrorH);
-        mGrad.addColorStop(0, '#2C241E');
-        mGrad.addColorStop(0.5, '#191411');
-        mGrad.addColorStop(1, '#261F19');
-        ctx.fillStyle = mGrad;
-        ctx.fillRect(mirrorX, mirrorY, mirrorW, mirrorH);
-
-        ctx.strokeStyle = 'rgba(197, 160, 89, 0.58)';
+        // Silhouette of vintage barber chair at center
+        ctx.fillStyle = '#140f0c';
+        ctx.strokeStyle = 'rgba(197, 160, 89, 0.35)';
         ctx.lineWidth = 2;
-        ctx.strokeRect(mirrorX, mirrorY, mirrorW, mirrorH);
-        ctx.strokeStyle = 'rgba(197, 160, 89, 0.22)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(mirrorX - 6, mirrorY - 6, mirrorW + 12, mirrorH + 12);
-
-        // Латунные бра по бокам зеркала
-        [-mirrorW * 0.72, mirrorW * 0.72].forEach((dx) => {
-          const lx = w / 2 + dx;
-          const ly = mirrorY + mirrorH * 0.26;
-          const halo = ctx.createRadialGradient(lx, ly, 2, lx, ly, 100);
-          halo.addColorStop(0, `rgba(255, 224, 160, ${0.42 + p * 0.16})`);
-          halo.addColorStop(0.35, 'rgba(197, 160, 89, 0.16)');
-          halo.addColorStop(1, 'rgba(197, 160, 89, 0)');
-          ctx.fillStyle = halo;
-          ctx.beginPath();
-          ctx.arc(lx, ly, 100, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = '#E8C984';
-          ctx.beginPath();
-          ctx.arc(lx, ly, 5, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        // Пол с лёгким отражением света
-        const floorY = wallY + wallH;
-        const floorGrad = ctx.createLinearGradient(0, floorY, 0, h);
-        floorGrad.addColorStop(0, '#16120F');
-        floorGrad.addColorStop(1, '#0C0A08');
-        ctx.fillStyle = floorGrad;
-        ctx.fillRect(0, floorY, w, h - floorY);
-
-        // Винтажное кожаное и латунное кресло барбера
-        const chairScale = 0.86 + p * 0.26;
-        ctx.save();
-        ctx.translate(w / 2, floorY + 42);
-        ctx.scale(chairScale, chairScale);
-
-        // Круглое основание
-        ctx.fillStyle = '#241E18';
+        const cw = 96;
+        const ch = 128;
         ctx.beginPath();
-        ctx.ellipse(0, 12, 60, 12, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(197, 160, 89, 0.48)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        // Стойка
-        ctx.fillStyle = '#33291F';
-        ctx.fillRect(-10, -28, 20, 40);
-
-        // Кожаная спинка
-        ctx.fillStyle = '#18110E';
-        ctx.strokeStyle = 'rgba(197, 160, 89, 0.4)';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.roundRect(-44, -120, 88, 74, 16);
+        ctx.roundRect(w / 2 - cw / 2, h * 0.44, cw, ch, 14);
         ctx.fill();
         ctx.stroke();
 
-        // Подголовник с красным акцентом
-        ctx.fillStyle = '#6E1F20';
+        // Crimson accent pillow
+        ctx.fillStyle = 'rgba(158, 42, 43, 0.58)';
         ctx.beginPath();
-        ctx.roundRect(-24, -146, 48, 24, 8);
+        ctx.roundRect(w / 2 - 28, h * 0.44 + 14, 56, 20, 6);
         ctx.fill();
-        ctx.strokeStyle = 'rgba(197, 160, 89, 0.5)';
-        ctx.stroke();
-
-        // Подлокотники
-        ctx.fillStyle = '#18110E';
-        ctx.beginPath();
-        ctx.roundRect(-56, -68, 12, 44, 5);
-        ctx.fill();
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.roundRect(44, -68, 12, 44, 5);
-        ctx.fill();
-        ctx.stroke();
-
-        // Сиденье
-        ctx.beginPath();
-        ctx.roundRect(-48, -46, 96, 22, 7);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.restore();
-
-        // Пылинки в тёплом свете
-        dustMotes.forEach((m) => {
-          const mx = m.x * w;
-          const my = ((m.y - p * m.speed * 8) % 1 + 1) % 1 * h;
-          ctx.fillStyle = `rgba(232, 201, 132, ${m.alpha})`;
-          ctx.beginPath();
-          ctx.arc(mx, my, m.r, 0, Math.PI * 2);
-          ctx.fill();
-        });
 
         ctx.restore();
       }
+
+      function requestSeek(t) {
+        if (!video.duration) return;
+        if (seekBusy) { pendingTime = t; return; }
+        seekBusy = true;
+        video.currentTime = t;
+      }
+
+      video.addEventListener('seeked', () => {
+        seekBusy = false;
+        if (pendingTime !== null) {
+          const t = pendingTime;
+          pendingTime = null;
+          requestSeek(t);
+        }
+      });
+
+      video.addEventListener('error', () => {
+        seekBusy = false;
+        pendingTime = null;
+        stage.classList.add('video-failed');
+      });
 
       function updateCaptions(p) {
         bands.forEach((band, idx) => {
@@ -1747,11 +1542,6 @@
             band.el.style.setProperty('--k', k.toFixed(3));
           }
         });
-
-        const pct = Math.round(p * 100);
-        hudPercent.textContent = pct + '%';
-        ringArc.style.strokeDashoffset = (RING_CIRC * (1 - p)).toFixed(2);
-        scrollCue.style.opacity = p > 0.08 ? '0' : '1';
       }
 
       function tick(now) {
@@ -1766,7 +1556,8 @@
         } else {
           rafId = requestAnimationFrame(tick);
         }
-        drawScene(shown);
+        requestSeek(shown * video.duration);
+        drawFallbackScene(shown);
         updateCaptions(shown);
       }
 
@@ -1777,12 +1568,41 @@
         }
       }
 
+      async function loadHeroBlob() {
+        const ctrl = new AbortController();
+        let watchdog = setTimeout(() => ctrl.abort(), 15000);
+        const res = await fetch('video_1.mp4', { priority: 'low', signal: ctrl.signal });
+        if (!res.ok) throw new Error('no video');
+        const total = Number(res.headers.get('Content-Length')) || 8000000;
+        const reader = res.body.getReader();
+        const chunks = [];
+        let got = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          clearTimeout(watchdog);
+          watchdog = setTimeout(() => ctrl.abort(), 15000);
+          chunks.push(value);
+          got += value.length;
+          const frac = Math.min(1, got / total);
+          ringArc.style.strokeDashoffset = String(Math.round(126 * (1 - frac)));
+        }
+        clearTimeout(watchdog);
+        video.src = URL.createObjectURL(new Blob(chunks));
+        video.load();
+        video.addEventListener('canplay', () => {
+          requestSeek(heroProgress() * video.duration);
+          stage.classList.add('video-ready');
+        }, { once: true });
+      }
+
       function initHeroOnce() {
         if (heroInit) return;
         heroInit = true;
         resizeCanvas();
         addEventListener('resize', resizeCanvas);
 
+        // One-time load ramp for band 1
         const start = performance.now();
         function ramp(now) {
           loadK = clamp((now - start) / 700, 0, 1);
@@ -1791,10 +1611,17 @@
         }
         requestAnimationFrame(ramp);
 
+        // Track visibility
         const io = new IntersectionObserver((entries) => {
           heroOnScreen = entries[0].isIntersecting;
         });
         io.observe(heroScrub);
+
+        // Attempt to load real Higgsfield-encoded video if present
+        posterLayer.style.backgroundImage = "url('assets/hero-poster.jpg')";
+        loadHeroBlob().catch(() => {
+          stage.classList.add('video-failed');
+        });
       }
 
       function enableScrub() {
